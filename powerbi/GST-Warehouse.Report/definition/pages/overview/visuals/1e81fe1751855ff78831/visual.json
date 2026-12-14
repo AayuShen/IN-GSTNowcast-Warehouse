@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "1e81fe1751855ff78831",
+  "position": {
+    "x": 20,
+    "y": 215,
+    "z": 5000,
+    "height": 485,
+    "width": 800,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_NATIONAL_MONTHLY"
+                    }
+                  },
+                  "Property": "MONTH_START"
+                }
+              },
+              "queryRef": "V_NATIONAL_MONTHLY.MONTH_START",
+              "nativeQueryRef": "MONTH_START",
+              "displayName": "Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_NATIONAL_MONTHLY"
+                    }
+                  },
+                  "Property": "Gross GST (Rs cr)"
+                }
+              },
+              "queryRef": "V_NATIONAL_MONTHLY.Gross GST (Rs cr)",
+              "nativeQueryRef": "Gross GST (Rs cr)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_NATIONAL_MONTHLY"
+                    }
+                  },
+                  "Property": "3-month average (Rs cr)"
+                }
+              },
+              "queryRef": "V_NATIONAL_MONTHLY.3-month average (Rs cr)",
+              "nativeQueryRef": "3-month average (Rs cr)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross GST each month, with a 3-month average'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

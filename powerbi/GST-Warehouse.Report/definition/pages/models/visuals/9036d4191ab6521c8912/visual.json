@@ -1,0 +1,339 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "9036d4191ab6521c8912",
+  "position": {
+    "x": 20,
+    "y": 435,
+    "z": 2000,
+    "height": 265,
+    "width": 1240,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "TARGET_MONTH"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.TARGET_MONTH",
+              "nativeQueryRef": "TARGET_MONTH",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "COMPONENT"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.COMPONENT",
+              "nativeQueryRef": "COMPONENT",
+              "displayName": "What is forecast"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "MODEL"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.MODEL",
+              "nativeQueryRef": "MODEL",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "FORECAST_ASOF"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.FORECAST_ASOF",
+              "nativeQueryRef": "FORECAST_ASOF",
+              "displayName": "Forecast made"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "FORECAST"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.FORECAST",
+              "nativeQueryRef": "FORECAST",
+              "displayName": "Forecast (Rs cr)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "ACTUAL"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.ACTUAL",
+              "nativeQueryRef": "ACTUAL",
+              "displayName": "Actual (Rs cr)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "PCT_ERROR"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.PCT_ERROR",
+              "nativeQueryRef": "PCT_ERROR",
+              "displayName": "Miss %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FORECAST_VS_ACTUAL"
+                    }
+                  },
+                  "Property": "IN80"
+                }
+              },
+              "queryRef": "V_FORECAST_VS_ACTUAL.IN80",
+              "nativeQueryRef": "IN80",
+              "displayName": "Inside 80% band"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "V_FORECAST_VS_ACTUAL"
+                  }
+                },
+                "Property": "COMPONENT"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.TARGET_MONTH"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.COMPONENT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "256D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.MODEL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.FORECAST_ASOF"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.FORECAST"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.ACTUAL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.PCT_ERROR"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_FORECAST_VS_ACTUAL.IN80"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every live forecast with its result'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

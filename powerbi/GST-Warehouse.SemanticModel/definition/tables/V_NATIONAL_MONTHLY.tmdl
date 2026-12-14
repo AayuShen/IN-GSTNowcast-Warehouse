@@ -1,0 +1,153 @@
+table V_NATIONAL_MONTHLY
+	lineageTag: 764b3a8c-51b6-5477-8b26-dc6d72a26c3a
+
+	measure 'Latest month' = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+		formatString: mmm yyyy
+		lineageTag: 50a41122-2ecd-52ce-ab49-f0e623fb6dbe
+
+	measure 'Latest gross GST (Rs cr)' =
+			VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+			RETURN CALCULATE ( SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
+		formatString: #,0
+		lineageTag: 191ca580-f745-559a-b0de-50d71a42ead3
+
+	measure 'Latest YoY %' =
+			VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+			RETURN CALCULATE ( MAX ( V_NATIONAL_MONTHLY[YOY_PCT] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
+		formatString: 0.0
+		lineageTag: 50c2396a-e057-5f80-9312-df300a4dbd32
+
+	measure 'This FY so far (Rs cr)' =
+			VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+			VAR fy = CALCULATE ( MAX ( V_NATIONAL_MONTHLY[FISCAL_LABEL] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
+			RETURN CALCULATE ( SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] ), V_NATIONAL_MONTHLY[FISCAL_LABEL] = fy )
+		formatString: #,0
+		lineageTag: d29f723d-0860-55c2-8986-6ed66570bc75
+
+	measure 'Gross GST (Rs cr)' = SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] )
+		formatString: #,0
+		lineageTag: c5e9a73c-756d-5bc3-97a0-228435420fab
+
+	measure '3-month average (Rs cr)' = SUM ( V_NATIONAL_MONTHLY[AVG_3M_CR] )
+		formatString: #,0
+		lineageTag: 57c38b44-bdbd-58c0-b872-79503acc329a
+
+	column MONTH_START
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 4d026a3a-895f-5390-9db6-630b3f49f4d8
+		summarizeBy: none
+		sourceColumn: MONTH_START
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISCAL_LABEL
+		dataType: string
+		lineageTag: d0a106b4-a436-525b-b384-25cb5125f375
+		summarizeBy: none
+		sourceColumn: FISCAL_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISCAL_MONTH_NO
+		dataType: int64
+		formatString: 0
+		lineageTag: 310319fd-c094-5bf5-9955-93ef25d15977
+		summarizeBy: none
+		sourceColumn: FISCAL_MONTH_NO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_LABEL
+		dataType: string
+		lineageTag: c659ac9b-b39a-596d-bdae-5710a88ada7e
+		summarizeBy: none
+		sourceColumn: MONTH_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROSS_GST_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: ec7dc8f6-b17d-539c-b4b3-90176d044fee
+		summarizeBy: sum
+		sourceColumn: GROSS_GST_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOMESTIC_GROSS_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: d00a7269-62f6-56fc-97b8-acbe1445b152
+		summarizeBy: sum
+		sourceColumn: DOMESTIC_GROSS_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column IMPORTS_IGST_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: 31fe71ff-d28a-5068-812c-a0d2fcbd42e3
+		summarizeBy: sum
+		sourceColumn: IMPORTS_IGST_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column EWAY_BILL_COUNT
+		dataType: int64
+		formatString: 0
+		lineageTag: 10a875f7-7871-5595-bf1f-62cfb965774a
+		summarizeBy: sum
+		sourceColumn: EWAY_BILL_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROSS_PREV_YEAR_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: 80735624-017b-58ff-826a-1e90290b449e
+		summarizeBy: sum
+		sourceColumn: GROSS_PREV_YEAR_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column YOY_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: 461e2b89-2142-50c3-9a7d-86b159acce15
+		summarizeBy: none
+		sourceColumn: YOY_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column AVG_3M_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: 00ab6352-1d1e-592d-95d4-d9c81da7feba
+		summarizeBy: sum
+		sourceColumn: AVG_3M_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAILING_12M_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: 44e34bd2-4cfc-5b62-a4fb-0457a2f5b796
+		summarizeBy: sum
+		sourceColumn: TRAILING_12M_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_NATIONAL_MONTHLY = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_national_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"MONTH_START", type date}, {"FISCAL_LABEL", type text}, {"FISCAL_MONTH_NO", Int64.Type}, {"MONTH_LABEL", type text}, {"GROSS_GST_CR", type number}, {"DOMESTIC_GROSS_CR", type number}, {"IMPORTS_IGST_CR", type number}, {"EWAY_BILL_COUNT", Int64.Type}, {"GROSS_PREV_YEAR_CR", type number}, {"YOY_PCT", type number}, {"AVG_3M_CR", type number}, {"TRAILING_12M_CR", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

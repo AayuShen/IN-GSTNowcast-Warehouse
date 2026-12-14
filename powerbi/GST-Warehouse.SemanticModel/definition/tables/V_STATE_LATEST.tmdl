@@ -1,0 +1,114 @@
+table V_STATE_LATEST
+	lineageTag: 16f5f4e6-9681-5dfd-8e6b-06d37d7c1567
+
+	measure 'State YoY % (ranked)' = CALCULATE ( AVERAGE ( V_STATE_LATEST[YOY_PCT] ), V_STATE_LATEST[IN_RANKING] = TRUE () )
+		formatString: 0.0
+		lineageTag: d406b7fa-bb50-51b6-ab42-079e3c1c4201
+
+	column MONTH_START
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 031e7c22-3340-5a49-bfa0-a52508b8f8b7
+		summarizeBy: none
+		sourceColumn: MONTH_START
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIT_CODE
+		dataType: string
+		lineageTag: d7dac8bb-02c1-52ce-869e-f25fbb159b9a
+		summarizeBy: none
+		sourceColumn: UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE_NAME
+		dataType: string
+		lineageTag: fb63a1a5-ad2a-515c-84ac-2697bd499f66
+		summarizeBy: none
+		sourceColumn: STATE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGION
+		dataType: string
+		lineageTag: 7201c66b-1b96-5eff-a4ff-91a5a804fe9a
+		summarizeBy: none
+		sourceColumn: REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_STATE
+		dataType: boolean
+		lineageTag: 16f96a67-5e10-502c-8c8d-e19bc6462e65
+		summarizeBy: none
+		sourceColumn: IS_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROSS_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: 06a0b214-76bd-5a97-bda9-3891dcf16e9e
+		summarizeBy: sum
+		sourceColumn: GROSS_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROSS_PREV_YEAR_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: b8af3a90-4876-5196-80c2-9a5916a7f9d3
+		summarizeBy: sum
+		sourceColumn: GROSS_PREV_YEAR_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column YOY_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: 84d7c368-9bbb-56d0-b50e-1055e82143e5
+		summarizeBy: none
+		sourceColumn: YOY_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN_RANKING
+		dataType: boolean
+		lineageTag: ec6ec3d2-25e1-5722-99cc-83433d6c8f51
+		summarizeBy: none
+		sourceColumn: IN_RANKING
+
+		annotation SummarizationSetBy = Automatic
+
+	column YOY_RANK
+		dataType: int64
+		formatString: 0
+		lineageTag: 45e52743-7b5f-5cbb-b806-b051c1454e67
+		summarizeBy: none
+		sourceColumn: YOY_RANK
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHARE_OF_TOTAL_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0b89dc8b-5089-5c20-aca2-1bc4285f8c21
+		summarizeBy: none
+		sourceColumn: SHARE_OF_TOTAL_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_STATE_LATEST = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_state_latest.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"MONTH_START", type date}, {"UNIT_CODE", type text}, {"STATE_NAME", type text}, {"REGION", type text}, {"IS_STATE", type logical}, {"GROSS_CR", type number}, {"GROSS_PREV_YEAR_CR", type number}, {"YOY_PCT", type number}, {"IN_RANKING", type logical}, {"YOY_RANK", Int64.Type}, {"SHARE_OF_TOTAL_PCT", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

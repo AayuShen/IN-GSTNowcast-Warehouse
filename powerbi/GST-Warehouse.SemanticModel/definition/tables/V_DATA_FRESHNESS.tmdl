@@ -1,0 +1,70 @@
+table V_DATA_FRESHNESS
+	lineageTag: d453cfda-a41a-55df-b23b-9bc0ec7399d9
+
+	column LATEST_NATIONAL_MONTH
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 98f4d4bf-31d3-526e-a8b0-58a4e1567b87
+		summarizeBy: none
+		sourceColumn: LATEST_NATIONAL_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column LATEST_STATE_MONTH
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 3b7bed69-56bd-528b-ba69-659d42652420
+		summarizeBy: none
+		sourceColumn: LATEST_STATE_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAST_FORECAST_LOGGED_AT
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 70d60ae2-31cf-5e9f-8f94-b20ac0878a93
+		summarizeBy: none
+		sourceColumn: LAST_FORECAST_LOGGED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FURTHEST_FORECAST_MONTH
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 312325ba-35eb-578c-933c-42b2c381cc1a
+		summarizeBy: none
+		sourceColumn: FURTHEST_FORECAST_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column LIVE_FORECASTS_SCORED
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f4302ae-719a-551a-9dce-de5f32d9f931
+		summarizeBy: none
+		sourceColumn: LIVE_FORECASTS_SCORED
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORECASTS_LOGGED
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dcad9df-b124-511b-a0c6-ec4aa9cc3f4f
+		summarizeBy: none
+		sourceColumn: FORECASTS_LOGGED
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_DATA_FRESHNESS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_data_freshness.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"LATEST_NATIONAL_MONTH", type date}, {"LATEST_STATE_MONTH", type date}, {"LAST_FORECAST_LOGGED_AT", type datetime}, {"FURTHEST_FORECAST_MONTH", type date}, {"LIVE_FORECASTS_SCORED", Int64.Type}, {"FORECASTS_LOGGED", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

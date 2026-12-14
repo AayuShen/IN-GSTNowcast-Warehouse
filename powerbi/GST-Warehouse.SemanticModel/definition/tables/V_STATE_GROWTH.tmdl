@@ -1,0 +1,110 @@
+table V_STATE_GROWTH
+	lineageTag: f15d9f7d-ae8a-5aec-837d-7fdc96522d55
+
+	column MONTH_START
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: fc535b7f-b36a-59d8-843f-47dcb2745509
+		summarizeBy: none
+		sourceColumn: MONTH_START
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIT_CODE
+		dataType: string
+		lineageTag: 2aa7a578-1b23-5699-9c26-9def0aaab6af
+		summarizeBy: none
+		sourceColumn: UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATE_NAME
+		dataType: string
+		lineageTag: a2c923af-790e-5a4f-a3ae-43f2c4366f51
+		summarizeBy: none
+		sourceColumn: STATE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGION
+		dataType: string
+		lineageTag: 8ae52607-21fe-501c-9a1c-8edcac3ebb5f
+		summarizeBy: none
+		sourceColumn: REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_STATE
+		dataType: boolean
+		lineageTag: 0d780293-8dd9-53b7-b8c3-34b7153f7e40
+		summarizeBy: none
+		sourceColumn: IS_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROSS_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: 6f024944-960b-54bc-b1a1-58196761e05f
+		summarizeBy: sum
+		sourceColumn: GROSS_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROSS_PREV_YEAR_CR
+		dataType: double
+		formatString: #,0
+		lineageTag: d45a30de-3d31-5866-9ce3-5df4331b9661
+		summarizeBy: sum
+		sourceColumn: GROSS_PREV_YEAR_CR
+
+		annotation SummarizationSetBy = Automatic
+
+	column YOY_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: 69a9e649-80e0-56b1-a6a7-6d2018076a0f
+		summarizeBy: none
+		sourceColumn: YOY_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN_RANKING
+		dataType: boolean
+		lineageTag: 01e3673b-692d-560d-a1c3-f6acdc541451
+		summarizeBy: none
+		sourceColumn: IN_RANKING
+
+		annotation SummarizationSetBy = Automatic
+
+	column YOY_RANK
+		dataType: int64
+		formatString: 0
+		lineageTag: 72695176-e48a-51b8-be6a-dccc972020ce
+		summarizeBy: none
+		sourceColumn: YOY_RANK
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHARE_OF_TOTAL_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: ca44804a-ca4a-5ed0-a11e-1948ee3437d7
+		summarizeBy: none
+		sourceColumn: SHARE_OF_TOTAL_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_STATE_GROWTH = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_state_growth.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"MONTH_START", type date}, {"UNIT_CODE", type text}, {"STATE_NAME", type text}, {"REGION", type text}, {"IS_STATE", type logical}, {"GROSS_CR", type number}, {"GROSS_PREV_YEAR_CR", type number}, {"YOY_PCT", type number}, {"IN_RANKING", type logical}, {"YOY_RANK", Int64.Type}, {"SHARE_OF_TOTAL_PCT", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,330 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a93461d0039f5e579e40",
+  "position": {
+    "x": 655,
+    "y": 90,
+    "z": 4000,
+    "height": 610,
+    "width": 605,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_STATE_LATEST"
+                    }
+                  },
+                  "Property": "YOY_RANK"
+                }
+              },
+              "queryRef": "V_STATE_LATEST.YOY_RANK",
+              "nativeQueryRef": "YOY_RANK",
+              "displayName": "Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_STATE_LATEST"
+                    }
+                  },
+                  "Property": "STATE_NAME"
+                }
+              },
+              "queryRef": "V_STATE_LATEST.STATE_NAME",
+              "nativeQueryRef": "STATE_NAME",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_STATE_LATEST"
+                    }
+                  },
+                  "Property": "REGION"
+                }
+              },
+              "queryRef": "V_STATE_LATEST.REGION",
+              "nativeQueryRef": "REGION",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "V_STATE_LATEST"
+                        }
+                      },
+                      "Property": "GROSS_CR"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(V_STATE_LATEST.GROSS_CR)",
+              "nativeQueryRef": "Sum of GROSS_CR",
+              "displayName": "Gross (Rs cr)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "V_STATE_LATEST"
+                        }
+                      },
+                      "Property": "GROSS_PREV_YEAR_CR"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(V_STATE_LATEST.GROSS_PREV_YEAR_CR)",
+              "nativeQueryRef": "Sum of GROSS_PREV_YEAR_CR",
+              "displayName": "A year earlier (Rs cr)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "V_STATE_LATEST"
+                        }
+                      },
+                      "Property": "YOY_PCT"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(V_STATE_LATEST.YOY_PCT)",
+              "nativeQueryRef": "Sum of YOY_PCT",
+              "displayName": "Growth %"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "V_STATE_LATEST"
+                        }
+                      },
+                      "Property": "SHARE_OF_TOTAL_PCT"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(V_STATE_LATEST.SHARE_OF_TOTAL_PCT)",
+              "nativeQueryRef": "Sum of SHARE_OF_TOTAL_PCT",
+              "displayName": "Share of India %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "V_STATE_LATEST"
+                  }
+                },
+                "Property": "YOY_RANK"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "41D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_STATE_LATEST.YOY_RANK"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "179D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_STATE_LATEST.STATE_NAME"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_STATE_LATEST.REGION"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(V_STATE_LATEST.GROSS_CR)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(V_STATE_LATEST.GROSS_PREV_YEAR_CR)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(V_STATE_LATEST.YOY_PCT)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(V_STATE_LATEST.SHARE_OF_TOTAL_PCT)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All states and territories'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

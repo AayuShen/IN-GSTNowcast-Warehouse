@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "634ca88968475e9489a1",
+  "position": {
+    "x": 835,
+    "y": 215,
+    "z": 6000,
+    "height": 485,
+    "width": 425,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_FISCAL_YEAR_TOTALS"
+                    }
+                  },
+                  "Property": "FISCAL_LABEL"
+                }
+              },
+              "queryRef": "V_FISCAL_YEAR_TOTALS.FISCAL_LABEL",
+              "nativeQueryRef": "FISCAL_LABEL",
+              "displayName": "Financial year"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "V_FISCAL_YEAR_TOTALS"
+                        }
+                      },
+                      "Property": "GROSS_GST_CR"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(V_FISCAL_YEAR_TOTALS.GROSS_GST_CR)",
+              "nativeQueryRef": "Sum of GROSS_GST_CR",
+              "displayName": "Gross GST (Rs cr)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "V_FISCAL_YEAR_TOTALS"
+                  }
+                },
+                "Property": "FISCAL_LABEL"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total by financial year (April to March)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

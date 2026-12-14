@@ -1,0 +1,339 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "5d1e182e4b575f32aa99",
+  "position": {
+    "x": 20,
+    "y": 205,
+    "z": 5000,
+    "height": 495,
+    "width": 1240,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "MONTH_START"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.MONTH_START",
+              "nativeQueryRef": "MONTH_START",
+              "displayName": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "SOURCE"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.SOURCE",
+              "nativeQueryRef": "SOURCE",
+              "displayName": "Source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "COMPONENT"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.COMPONENT",
+              "nativeQueryRef": "COMPONENT",
+              "displayName": "What is forecast"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "UNIT_CODE"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.UNIT_CODE",
+              "nativeQueryRef": "UNIT_CODE",
+              "displayName": "State code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "MODEL"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.MODEL",
+              "nativeQueryRef": "MODEL",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "PCT_ERROR"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.PCT_ERROR",
+              "nativeQueryRef": "PCT_ERROR",
+              "displayName": "Miss %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "LIMIT_PCT"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.LIMIT_PCT",
+              "nativeQueryRef": "LIMIT_PCT",
+              "displayName": "Limit %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_ERROR_ALERTS"
+                    }
+                  },
+                  "Property": "SEVERITY"
+                }
+              },
+              "queryRef": "V_ERROR_ALERTS.SEVERITY",
+              "nativeQueryRef": "SEVERITY",
+              "displayName": "Severity"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "V_ERROR_ALERTS"
+                  }
+                },
+                "Property": "MONTH_START"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.MONTH_START"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.SOURCE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.COMPONENT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.UNIT_CODE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "256D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.MODEL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.PCT_ERROR"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.LIMIT_PCT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_ERROR_ALERTS.SEVERITY"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alerts, newest first'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

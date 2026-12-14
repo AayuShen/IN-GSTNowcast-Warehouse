@@ -1,0 +1,5 @@
+expression ExportFolder = "E:\Projects\IN-GSTNowcast-Warehouse\exports" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e576cc25-b12f-5efb-bcd3-551e3dcd03b4
+
+	annotation PBI_ResultType = Text
+

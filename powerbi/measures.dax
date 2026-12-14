@@ -1,29 +1,65 @@
-// Measures for the Power BI report. Paste each one into "New measure".
-// Table and column names are UPPER CASE because that is how Snowflake returns them.
-// Tables used: V_NATIONAL_MONTHLY, V_BACKTEST_TRACKER, V_FORECAST_VS_ACTUAL, V_ERROR_ALERTS, V_STATE_GROWTH.
+// Measures in the GST-Warehouse Power BI model. Written by scripts/build_powerbi_project.py:
+// edit MEASURES there, not this file. Names are UPPER CASE, as Snowflake returns them.
 
-Gross GST (Rs cr) = SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] )
+// ---- V_NATIONAL_MONTHLY
 
-Latest month = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+[Latest month] = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
 
-Latest YoY % =
-VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
-RETURN
-    CALCULATE ( MAX ( V_NATIONAL_MONTHLY[YOY_PCT] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
+[Latest gross GST (Rs cr)] =
+    VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+    RETURN CALCULATE ( SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
 
-Backtest average miss % = AVERAGE ( V_BACKTEST_TRACKER[ABS_PCT_ERROR] )
+[Latest YoY %] =
+    VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+    RETURN CALCULATE ( MAX ( V_NATIONAL_MONTHLY[YOY_PCT] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
 
-// Share of months where the real number fell inside the 80% band. Close to 80 is good.
-Band coverage % =
-DIVIDE (
-    COUNTROWS ( FILTER ( V_BACKTEST_TRACKER, V_BACKTEST_TRACKER[IN80] = TRUE () ) ),
-    COUNTROWS ( V_BACKTEST_TRACKER )
-) * 100
+[This FY so far (Rs cr)] =
+    VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+    VAR fy = CALCULATE ( MAX ( V_NATIONAL_MONTHLY[FISCAL_LABEL] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
+    RETURN CALCULATE ( SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] ), V_NATIONAL_MONTHLY[FISCAL_LABEL] = fy )
 
-Live average miss % = AVERAGE ( V_FORECAST_VS_ACTUAL[ABS_PCT_ERROR] )
+[Gross GST (Rs cr)] = SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] )
 
-Forecasts scored = COUNTROWS ( V_FORECAST_VS_ACTUAL )
+[3-month average (Rs cr)] = SUM ( V_NATIONAL_MONTHLY[AVG_3M_CR] )
 
-Alerts = COUNTROWS ( V_ERROR_ALERTS )
+// ---- V_BACKTEST_TRACKER
 
-High alerts = CALCULATE ( COUNTROWS ( V_ERROR_ALERTS ), V_ERROR_ALERTS[SEVERITY] = "high" )
+[Backtest miss % (no COVID)] = CALCULATE ( AVERAGE ( V_BACKTEST_TRACKER[ABS_PCT_ERROR] ), V_BACKTEST_TRACKER[COVID_WINDOW] = FALSE () )
+
+[Band coverage % (no COVID)] =
+    VAR tested = CALCULATETABLE ( V_BACKTEST_TRACKER, V_BACKTEST_TRACKER[COVID_WINDOW] = FALSE (), NOT ISBLANK ( V_BACKTEST_TRACKER[LO80] ) )
+    RETURN DIVIDE ( COUNTROWS ( FILTER ( tested, V_BACKTEST_TRACKER[IN80] = TRUE () ) ), COUNTROWS ( tested ) ) * 100
+
+[Months tested (no COVID)] = CALCULATE ( COUNTROWS ( V_BACKTEST_TRACKER ), V_BACKTEST_TRACKER[COVID_WINDOW] = FALSE () )
+
+[National miss %] = CALCULATE ( [Backtest miss % (no COVID)], V_BACKTEST_TRACKER[COMPONENT] = "total" )
+
+[National band coverage %] = CALCULATE ( [Band coverage % (no COVID)], V_BACKTEST_TRACKER[COMPONENT] = "total" )
+
+[Actual (Rs cr)] = CALCULATE ( SUM ( V_BACKTEST_TRACKER[ACTUAL] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+
+[Forecast (Rs cr)] = CALCULATE ( SUM ( V_BACKTEST_TRACKER[FORECAST] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+
+[80% band low] = CALCULATE ( SUM ( V_BACKTEST_TRACKER[LO80] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+
+[80% band high] = CALCULATE ( SUM ( V_BACKTEST_TRACKER[HI80] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+
+[Rolling 12-month miss %] = CALCULATE ( AVERAGE ( V_BACKTEST_TRACKER[ROLLING_12M_MAPE] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+
+// ---- V_FORECAST_VS_ACTUAL
+
+[Forecasts scored] = COUNTROWS ( V_FORECAST_VS_ACTUAL )
+
+[Live average miss %] = AVERAGE ( V_FORECAST_VS_ACTUAL[ABS_PCT_ERROR] )
+
+[Live national miss %] = CALCULATE ( AVERAGE ( V_FORECAST_VS_ACTUAL[ABS_PCT_ERROR] ), V_FORECAST_VS_ACTUAL[COMPONENT] = "gross", V_FORECAST_VS_ACTUAL[ROLE] = "main" )
+
+// ---- V_STATE_LATEST
+
+[State YoY % (ranked)] = CALCULATE ( AVERAGE ( V_STATE_LATEST[YOY_PCT] ), V_STATE_LATEST[IN_RANKING] = TRUE () )
+
+// ---- V_ERROR_ALERTS
+
+[Alerts] = COUNTROWS ( V_ERROR_ALERTS )
+
+[High alerts] = CALCULATE ( COUNTROWS ( V_ERROR_ALERTS ), V_ERROR_ALERTS[SEVERITY] = "high" )

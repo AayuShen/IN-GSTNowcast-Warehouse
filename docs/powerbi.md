@@ -1,23 +1,55 @@
 # Power BI report
 
-## Install
-Use the **Power BI Desktop installer from the Microsoft Download Center**, not the Microsoft Store version, so you can choose where it goes. Install it to `E:\DevTools\PowerBI`. It's free and Windows only.
+The report is saved as a **Power BI Project** (`powerbi/GST-Warehouse.pbip`), not a single `.pbix` file. A project is a folder of plain text files, so git can show what changed in each chart or measure.
 
-## Connect
-1. **Get data → Snowflake.** Server: `<account identifier>.snowflakecomputing.com`. Warehouse: `GST_WH`.
-2. Sign in, then pick the views in `GSTNOWCAST → ANALYTICS`. Start with: `V_NATIONAL_MONTHLY`, `V_BACKTEST_TRACKER`, `V_FORECAST_VS_ACTUAL`, `V_MODEL_SCOREBOARD`, `V_STATE_GROWTH`, `V_ERROR_ALERTS`, `V_DATA_FRESHNESS`.
-3. Choose **Import** (simpler, and it doesn't keep the warehouse running).
+| Path | What it holds |
+|---|---|
+| `powerbi/GST-Warehouse.pbip` | The file you open in Power BI Desktop |
+| `powerbi/GST-Warehouse.SemanticModel/` | The data model: 10 tables (one per warehouse view), the Power Query steps, and 22 measures |
+| `powerbi/GST-Warehouse.Report/` | The 5 report pages and their charts |
+| `powerbi/measures.dax` | A readable copy of the measures |
+| `scripts/build_powerbi_project.py` | Writes all of the above |
 
-No Snowflake account yet? Use **Get data → Text/CSV** on the files in `exports/` (run `python -m warehouse.export` first). The report looks the same, but you can't then say it's connected to Snowflake.
+The project is written by code, not built by clicking around. To change a chart or a measure, edit the script and run it again. This keeps the report repeatable, and every change shows up in git.
 
-## Measures
-Paste the measures from `powerbi/measures.dax`.
+## Open it
+
+1. Install Power BI Desktop from the **Microsoft Download Center**, not the Microsoft Store, so you can choose where it goes. Mine is in `E:\DevTools\PowerBI`.
+2. Run the export so the CSV files exist:
+   ```powershell
+   .venv\Scripts\python.exe -m warehouse.export
+   ```
+3. Open `powerbi\GST-Warehouse.pbip` in Power BI Desktop.
+4. Click **Refresh now** on the yellow bar. The data isn't stored in git, so the first open needs one refresh.
+
+The tables read from the folder set in the `ExportFolder` parameter (`E:\Projects\IN-GSTNowcast-Warehouse\exports`). If you clone the repo somewhere else, change it in **Transform data → Manage parameters**, or run the build script, which writes the right path:
+
+```powershell
+.venv\Scripts\python.exe scripts\build_powerbi_project.py
+```
 
 ## Pages
-1. **Overview:** cards for Latest month, Gross GST, Latest YoY %, plus a line chart of `GROSS_GST_CR` by month with `AVG_3M_CR`.
-2. **Forecast track record:** a line chart of actual against forecast from `V_BACKTEST_TRACKER` (component = total), with a shaded band from `LO80` to `HI80`. Add cards for Backtest average miss % and Band coverage %.
-3. **Model scoreboard:** a table from `V_MODEL_SCOREBOARD`, sorted by `MEAN_ABS_PCT_ERROR`.
-4. **States:** a filled map or bar chart from `V_STATE_GROWTH`, with a month slicer and a region slicer. Rank by `YOY_RANK`.
-5. **Alerts:** a table from `V_ERROR_ALERTS`, filtered to severity = high, newest first.
 
-Save the file as `powerbi/GST-Warehouse.pbix` and add screenshots to `docs/img/`.
+| Page | What it answers |
+|---|---|
+| Overview | How much GST was collected, and how fast is it growing? |
+| Forecast track record | How far off is the forecast, and does the 80% band hold? |
+| Model scoreboard | Which model did best on live forecasts? |
+| States | Which states grew fastest in the latest month? |
+| Alerts | Where did the forecast fall outside its band? |
+
+![Overview](img/powerbi-1-overview.jpg)
+![Forecast track record](img/powerbi-2-track-record.jpg)
+![Model scoreboard](img/powerbi-3-models.jpg)
+![States](img/powerbi-4-states.jpg)
+![Alerts](img/powerbi-5-alerts.jpg)
+
+## Switching the source to Snowflake
+
+Column names are upper case in every table, the same as Snowflake returns them, so only the Power Query source step changes:
+
+1. Load the warehouse into Snowflake first ([snowflake-setup.md](snowflake-setup.md)).
+2. In **Transform data**, for each table, replace the first steps (from `Source` down to `Blanks`) with **Get data → Snowflake**. Use server `<account identifier>.snowflakecomputing.com`, warehouse `GST_WH`, then pick the view of the same name in `GSTNOWCAST → ANALYTICS`.
+3. Choose **Import**, so the report doesn't keep the warehouse running.
+
+The measures and charts don't change. Until this is done, the report reads the CSV exports. Don't describe it as connected to Snowflake before then.

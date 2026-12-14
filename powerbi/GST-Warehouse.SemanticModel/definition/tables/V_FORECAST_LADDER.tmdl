@@ -1,0 +1,120 @@
+table V_FORECAST_LADDER
+	lineageTag: 1946140b-997d-57e0-b751-1a50ab613547
+
+	column SCOPE
+		dataType: string
+		lineageTag: 628c3ede-0146-5485-a08f-2c82b5e7ca5b
+		summarizeBy: none
+		sourceColumn: SCOPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODEL
+		dataType: string
+		lineageTag: a4735308-aee2-5625-ae37-2039497adaa3
+		summarizeBy: none
+		sourceColumn: MODEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROLE
+		dataType: string
+		lineageTag: 9d0c85f6-ece5-5308-8619-e81c4dce23be
+		summarizeBy: none
+		sourceColumn: ROLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIT_CODE
+		dataType: string
+		lineageTag: 00a63d4b-bda3-5824-a9e4-7fc55c82b11e
+		summarizeBy: none
+		sourceColumn: UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TARGET_MONTH
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 7020b729-864e-509d-978e-705291e39f58
+		summarizeBy: none
+		sourceColumn: TARGET_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREATED_AT
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 3fb7f709-7fb0-5689-ae0d-3d0985a9af7c
+		summarizeBy: none
+		sourceColumn: CREATED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEAD_MONTHS
+		dataType: int64
+		formatString: 0
+		lineageTag: ba86d8a4-1579-55df-b20b-ad9d482c1777
+		summarizeBy: none
+		sourceColumn: LEAD_MONTHS
+
+		annotation SummarizationSetBy = Automatic
+
+	column POINT
+		dataType: double
+		formatString: #,0
+		lineageTag: 364817cb-f8da-51c1-8611-02b70a95fa69
+		summarizeBy: none
+		sourceColumn: POINT
+
+		annotation SummarizationSetBy = Automatic
+
+	column LO80
+		dataType: double
+		formatString: #,0
+		lineageTag: e75bf308-9026-5b46-87b9-2734d4a0015c
+		summarizeBy: none
+		sourceColumn: LO80
+
+		annotation SummarizationSetBy = Automatic
+
+	column HI80
+		dataType: double
+		formatString: #,0
+		lineageTag: ee81a18c-c460-5abf-bf3b-7f68461fcae2
+		summarizeBy: none
+		sourceColumn: HI80
+
+		annotation SummarizationSetBy = Automatic
+
+	column REVISION
+		dataType: double
+		formatString: #,0
+		lineageTag: bf10a931-d308-5089-9331-f4dbc45d2ce4
+		summarizeBy: none
+		sourceColumn: REVISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column REVISION_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3f4d8515-b94d-55b6-96c4-ee498c7215c0
+		summarizeBy: none
+		sourceColumn: REVISION_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_FORECAST_LADDER = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_forecast_ladder.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"SCOPE", type text}, {"MODEL", type text}, {"ROLE", type text}, {"UNIT_CODE", type text}, {"TARGET_MONTH", type date}, {"CREATED_AT", type datetime}, {"LEAD_MONTHS", Int64.Type}, {"POINT", type number}, {"LO80", type number}, {"HI80", type number}, {"REVISION", type number}, {"REVISION_PCT", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

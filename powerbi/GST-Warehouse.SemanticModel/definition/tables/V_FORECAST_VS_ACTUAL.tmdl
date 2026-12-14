@@ -1,0 +1,163 @@
+table V_FORECAST_VS_ACTUAL
+	lineageTag: c902cf3c-fa3d-53db-8fc1-10e905c5be31
+
+	measure 'Forecasts scored' = COUNTROWS ( V_FORECAST_VS_ACTUAL )
+		formatString: #,0
+		lineageTag: 1ed1f40a-bfbf-526b-af5c-a2830d69064b
+
+	measure 'Live average miss %' = AVERAGE ( V_FORECAST_VS_ACTUAL[ABS_PCT_ERROR] )
+		formatString: 0.00
+		lineageTag: 2eda2f38-33c0-5588-a6f2-768f948d79af
+
+	measure 'Live national miss %' = CALCULATE ( AVERAGE ( V_FORECAST_VS_ACTUAL[ABS_PCT_ERROR] ), V_FORECAST_VS_ACTUAL[COMPONENT] = "gross", V_FORECAST_VS_ACTUAL[ROLE] = "main" )
+		formatString: 0.00
+		lineageTag: ee049eb4-a02e-5f34-a339-c2d5f9a60d62
+
+	column TARGET_MONTH
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: cd2d8ae3-a5a2-545f-8432-f7958db56511
+		summarizeBy: none
+		sourceColumn: TARGET_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISCAL_LABEL
+		dataType: string
+		lineageTag: 8c1bcaaf-0f45-5b26-9f16-22e24762efce
+		summarizeBy: none
+		sourceColumn: FISCAL_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPONENT
+		dataType: string
+		lineageTag: 724dc2ac-ca52-5f53-8268-cb7c7d490a47
+		summarizeBy: none
+		sourceColumn: COMPONENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIT_CODE
+		dataType: string
+		lineageTag: 39721030-c988-57b0-8d69-3fc18f223c86
+		summarizeBy: none
+		sourceColumn: UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODEL
+		dataType: string
+		lineageTag: e6df72fb-50af-593e-bed1-fc239fa35602
+		summarizeBy: none
+		sourceColumn: MODEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROLE
+		dataType: string
+		lineageTag: 8d6d2250-aec3-5a2f-b704-6056bddf73a8
+		summarizeBy: none
+		sourceColumn: ROLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORIZON
+		dataType: string
+		lineageTag: c82bbfd9-abdd-5c66-b1d4-5b5dc8b220e8
+		summarizeBy: none
+		sourceColumn: HORIZON
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORECAST_ASOF
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a5138ab5-31c6-56c4-bceb-04f651a7103c
+		summarizeBy: none
+		sourceColumn: FORECAST_ASOF
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORECAST
+		dataType: double
+		formatString: #,0
+		lineageTag: c540c446-795e-542d-9559-ec239032408f
+		summarizeBy: none
+		sourceColumn: FORECAST
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTUAL
+		dataType: double
+		formatString: #,0
+		lineageTag: a77f7541-c3ff-5826-b72c-6239056e5698
+		summarizeBy: none
+		sourceColumn: ACTUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERROR
+		dataType: double
+		formatString: #,0
+		lineageTag: 89772e8a-7c02-526f-b0c9-47708876ac0d
+		summarizeBy: none
+		sourceColumn: ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCT_ERROR
+		dataType: double
+		formatString: 0.0
+		lineageTag: c28619f6-1e12-566d-8343-eba24b6951eb
+		summarizeBy: none
+		sourceColumn: PCT_ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ABS_PCT_ERROR
+		dataType: double
+		formatString: 0.0
+		lineageTag: 28f6377b-1857-586a-9ce2-d2f4e4fbf778
+		summarizeBy: none
+		sourceColumn: ABS_PCT_ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN80
+		dataType: boolean
+		lineageTag: dbf64d8a-1faa-5d0d-b0b1-970af25978b9
+		summarizeBy: none
+		sourceColumn: IN80
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN95
+		dataType: boolean
+		lineageTag: dda3ab97-0dba-563d-8380-b213b45db641
+		summarizeBy: none
+		sourceColumn: IN95
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOGGED_BEFORE_RELEASE
+		dataType: boolean
+		lineageTag: 821c5734-d3bd-5c03-80a1-9d451494f675
+		summarizeBy: none
+		sourceColumn: LOGGED_BEFORE_RELEASE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_FORECAST_VS_ACTUAL = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_forecast_vs_actual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"TARGET_MONTH", type date}, {"FISCAL_LABEL", type text}, {"COMPONENT", type text}, {"UNIT_CODE", type text}, {"MODEL", type text}, {"ROLE", type text}, {"HORIZON", type text}, {"FORECAST_ASOF", type date}, {"FORECAST", type number}, {"ACTUAL", type number}, {"ERROR", type number}, {"PCT_ERROR", type number}, {"ABS_PCT_ERROR", type number}, {"IN80", type logical}, {"IN95", type logical}, {"LOGGED_BEFORE_RELEASE", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -44,6 +44,12 @@ From the local build (DuckDB, 14 Dec 2026):
 - **Live scores, Nov 2026:** the main national forecast was off by 0.7%. The state SGST-after-settlement forecasts missed their 80% band far more often than the 1 in 5 expected: the main model for 15 of 34 states, the challenger for 17 of 34. It's only one month, but the bands may be too narrow, and that's worth a look in the main project.
 - **States:** only states with at least Rs 100 crore a month are ranked by growth. Lakshadweep collects a few crore a month and showed +535%, which says nothing useful.
 
+## Power BI report
+
+Five pages: overview, forecast track record, model scoreboard, states and alerts. It's saved as a Power BI Project (plain text files) and written by `scripts/build_powerbi_project.py`. See [docs/powerbi.md](docs/powerbi.md).
+
+![Forecast track record page](docs/img/powerbi-2-track-record.jpg)
+
 ## Run it
 
 Windows PowerShell, from this folder. Python is at `E:\DevTools\Python\Runtimes\pythoncore-3.14-64`.
@@ -75,7 +81,7 @@ The load reads from `E:\Projects\IN-GSTNowcast` by default. Set `GST_PROJECT_DIR
 
 - [x] Warehouse layers, views and checks, tested on DuckDB with the real data
 - [ ] First load into Snowflake
-- [ ] Power BI report
+- [x] Power BI report (reads the CSV exports for now, not Snowflake)
 - [ ] Tableau Public dashboard
 
 ## Folder map
@@ -90,6 +96,6 @@ sql/snowflake/           Snowflake-only setup (warehouse, database, role)
 warehouse/               Python: extract, backends (DuckDB, Snowflake), load, checks, export
 seeds/state_region.csv   my own grouping of states into regions (not an official one)
 tests/                   pytest: a small fake project with hand-checked answers, plus the real data
-powerbi/measures.dax     Power BI measures
-scripts/                 refresh after the monthly run; make a Snowflake key pair
+powerbi/                 Power BI project: data model, 5 report pages, measures.dax
+scripts/                 refresh after the monthly run; make a Snowflake key pair; build the Power BI project
 ```

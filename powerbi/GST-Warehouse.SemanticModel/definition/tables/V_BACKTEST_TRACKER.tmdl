@@ -1,0 +1,187 @@
+table V_BACKTEST_TRACKER
+	lineageTag: 79a05003-01a9-5c1e-938c-1a9ca510f912
+
+	measure 'Backtest miss % (no COVID)' = CALCULATE ( AVERAGE ( V_BACKTEST_TRACKER[ABS_PCT_ERROR] ), V_BACKTEST_TRACKER[COVID_WINDOW] = FALSE () )
+		formatString: 0.00
+		lineageTag: 3a29674b-f2f1-593b-8e5f-204097d43284
+
+	measure 'Band coverage % (no COVID)' =
+			VAR tested = CALCULATETABLE ( V_BACKTEST_TRACKER, V_BACKTEST_TRACKER[COVID_WINDOW] = FALSE (), NOT ISBLANK ( V_BACKTEST_TRACKER[LO80] ) )
+			RETURN DIVIDE ( COUNTROWS ( FILTER ( tested, V_BACKTEST_TRACKER[IN80] = TRUE () ) ), COUNTROWS ( tested ) ) * 100
+		formatString: 0.0
+		lineageTag: 4e2f9b5c-f063-52da-adc0-d31c9cd8ab8f
+
+	measure 'Months tested (no COVID)' = CALCULATE ( COUNTROWS ( V_BACKTEST_TRACKER ), V_BACKTEST_TRACKER[COVID_WINDOW] = FALSE () )
+		formatString: #,0
+		lineageTag: c95cb1b0-daa0-52c0-ac07-dc77fdea4f90
+
+	measure 'National miss %' = CALCULATE ( [Backtest miss % (no COVID)], V_BACKTEST_TRACKER[COMPONENT] = "total" )
+		formatString: 0.00
+		lineageTag: 7b010d55-b47b-58b1-af42-2ebc0df8d9db
+
+	measure 'National band coverage %' = CALCULATE ( [Band coverage % (no COVID)], V_BACKTEST_TRACKER[COMPONENT] = "total" )
+		formatString: 0.0
+		lineageTag: 738acb2c-1df6-54a6-9baf-acbd6337b8e1
+
+	measure 'Actual (Rs cr)' = CALCULATE ( SUM ( V_BACKTEST_TRACKER[ACTUAL] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+		formatString: #,0
+		lineageTag: b7b64e9d-4fb0-5fb8-8533-197614849add
+
+	measure 'Forecast (Rs cr)' = CALCULATE ( SUM ( V_BACKTEST_TRACKER[FORECAST] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+		formatString: #,0
+		lineageTag: 8e122516-26d9-5fb0-b7b6-aaa0fc49d3e2
+
+	measure '80% band low' = CALCULATE ( SUM ( V_BACKTEST_TRACKER[LO80] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+		formatString: #,0
+		lineageTag: 73740550-d109-5f58-a781-131642c55f87
+
+	measure '80% band high' = CALCULATE ( SUM ( V_BACKTEST_TRACKER[HI80] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+		formatString: #,0
+		lineageTag: 18849647-c7c2-58b8-80a0-04bda635e456
+
+	measure 'Rolling 12-month miss %' = CALCULATE ( AVERAGE ( V_BACKTEST_TRACKER[ROLLING_12M_MAPE] ), V_BACKTEST_TRACKER[COMPONENT] = "total" )
+		formatString: 0.00
+		lineageTag: e6e619b7-81e8-52cf-ba2c-5b7a605f4b5a
+
+	column COMPONENT
+		dataType: string
+		lineageTag: 47692e5e-fe81-5e57-880a-30111fbdb46d
+		summarizeBy: none
+		sourceColumn: COMPONENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIT_CODE
+		dataType: string
+		lineageTag: a4e3bc1c-bb1b-5777-bfb4-edbfa0776d09
+		summarizeBy: none
+		sourceColumn: UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_START
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 98b7e472-2d77-585e-ba07-6f6d0c062fa5
+		summarizeBy: none
+		sourceColumn: MONTH_START
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISCAL_LABEL
+		dataType: string
+		lineageTag: c1e631f9-7585-534d-bbc6-987df113abb2
+		summarizeBy: none
+		sourceColumn: FISCAL_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTUAL
+		dataType: double
+		formatString: #,0
+		lineageTag: 5ee058dd-5986-5b4f-872b-c2c6c108010f
+		summarizeBy: none
+		sourceColumn: ACTUAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORECAST
+		dataType: double
+		formatString: #,0
+		lineageTag: e0ebeda0-ceea-5bd7-a233-034e8d405127
+		summarizeBy: none
+		sourceColumn: FORECAST
+
+		annotation SummarizationSetBy = Automatic
+
+	column LO80
+		dataType: double
+		formatString: #,0
+		lineageTag: 62a743aa-0cce-52ba-8b83-080cb89d04cb
+		summarizeBy: none
+		sourceColumn: LO80
+
+		annotation SummarizationSetBy = Automatic
+
+	column HI80
+		dataType: double
+		formatString: #,0
+		lineageTag: 06695f44-5b88-5a00-b57a-56e5292af81d
+		summarizeBy: none
+		sourceColumn: HI80
+
+		annotation SummarizationSetBy = Automatic
+
+	column ERROR
+		dataType: double
+		formatString: #,0
+		lineageTag: 1f467f76-f312-5a79-bf71-3364f4c203bd
+		summarizeBy: none
+		sourceColumn: ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCT_ERROR
+		dataType: double
+		formatString: 0.0
+		lineageTag: 24f5491b-9a23-570a-98b8-e0f14cd4d894
+		summarizeBy: none
+		sourceColumn: PCT_ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ABS_PCT_ERROR
+		dataType: double
+		formatString: 0.0
+		lineageTag: 18dda857-f93a-5981-ae6c-c6c35bd9f320
+		summarizeBy: none
+		sourceColumn: ABS_PCT_ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN80
+		dataType: boolean
+		lineageTag: 8c73f8ae-400a-5426-adbf-684e36cf662c
+		summarizeBy: none
+		sourceColumn: IN80
+
+		annotation SummarizationSetBy = Automatic
+
+	column COVID_WINDOW
+		dataType: boolean
+		lineageTag: ea101c00-71fb-5c60-8bb4-69eecc40d0d2
+		summarizeBy: none
+		sourceColumn: COVID_WINDOW
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAGGED_SURPRISE
+		dataType: boolean
+		lineageTag: 0203a4af-dd45-51a3-9922-f7141a0b7da3
+		summarizeBy: none
+		sourceColumn: FLAGGED_SURPRISE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROLLING_12M_MAPE
+		dataType: double
+		formatString: 0.0
+		lineageTag: 86e74db1-4ccc-5252-ba64-3f3e7b5594f4
+		summarizeBy: none
+		sourceColumn: ROLLING_12M_MAPE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_BACKTEST_TRACKER = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_backtest_tracker.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"COMPONENT", type text}, {"UNIT_CODE", type text}, {"MONTH_START", type date}, {"FISCAL_LABEL", type text}, {"ACTUAL", type number}, {"FORECAST", type number}, {"LO80", type number}, {"HI80", type number}, {"ERROR", type number}, {"PCT_ERROR", type number}, {"ABS_PCT_ERROR", type number}, {"IN80", type logical}, {"COVID_WINDOW", type logical}, {"FLAGGED_SURPRISE", type logical}, {"ROLLING_12M_MAPE", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

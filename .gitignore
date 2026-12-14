@@ -19,3 +19,6 @@ exports/
 
 # Power BI / Tableau local work files can be large; commit them on purpose, not by accident
 *.pbix.bak
+# Power BI project: the data cache and per-user settings stay local
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

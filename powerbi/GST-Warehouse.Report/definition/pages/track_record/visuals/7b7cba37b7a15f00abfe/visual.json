@@ -1,0 +1,205 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "7b7cba37b7a15f00abfe",
+  "position": {
+    "x": 855,
+    "y": 215,
+    "z": 6000,
+    "height": 230,
+    "width": 405,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "COMPONENT"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.COMPONENT",
+              "nativeQueryRef": "COMPONENT",
+              "displayName": "Part"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "Backtest miss % (no COVID)"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.Backtest miss % (no COVID)",
+              "nativeQueryRef": "Backtest miss % (no COVID)",
+              "displayName": "Average miss %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "Band coverage % (no COVID)"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.Band coverage % (no COVID)",
+              "nativeQueryRef": "Band coverage % (no COVID)",
+              "displayName": "In 80% band %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "Months tested (no COVID)"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.Months tested (no COVID)",
+              "nativeQueryRef": "Months tested (no COVID)",
+              "displayName": "Months"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_BACKTEST_TRACKER.COMPONENT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_BACKTEST_TRACKER.Backtest miss % (no COVID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_BACKTEST_TRACKER.Band coverage % (no COVID)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_BACKTEST_TRACKER.Months tested (no COVID)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Backtest by part'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

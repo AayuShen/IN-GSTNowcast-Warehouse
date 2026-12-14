@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ExportFolder","V_NATIONAL_MONTHLY","V_FISCAL_YEAR_TOTALS","V_STATE_GROWTH","V_STATE_LATEST","V_FORECAST_VS_ACTUAL","V_MODEL_SCOREBOARD","V_BACKTEST_TRACKER","V_ERROR_ALERTS","V_FORECAST_LADDER","V_DATA_FRESHNESS"]
+
+ref table V_NATIONAL_MONTHLY
+ref table V_FISCAL_YEAR_TOTALS
+ref table V_STATE_GROWTH
+ref table V_STATE_LATEST
+ref table V_FORECAST_VS_ACTUAL
+ref table V_MODEL_SCOREBOARD
+ref table V_BACKTEST_TRACKER
+ref table V_ERROR_ALERTS
+ref table V_FORECAST_LADDER
+ref table V_DATA_FRESHNESS
+
+ref cultureInfo en-US

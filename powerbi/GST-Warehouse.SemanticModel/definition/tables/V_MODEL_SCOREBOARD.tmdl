@@ -1,0 +1,94 @@
+table V_MODEL_SCOREBOARD
+	lineageTag: ecc0cf4c-8d33-5033-a7a5-b7d68b6cf9d8
+
+	column COMPONENT
+		dataType: string
+		lineageTag: c0d5ef3c-d1f8-57a9-b17a-85b1e2a36d95
+		summarizeBy: none
+		sourceColumn: COMPONENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODEL
+		dataType: string
+		lineageTag: f23ce52d-9e81-553d-9a63-1a9f2938c6b5
+		summarizeBy: none
+		sourceColumn: MODEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROLE
+		dataType: string
+		lineageTag: 61c24632-93ac-5067-9651-2791070fd956
+		summarizeBy: none
+		sourceColumn: ROLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORECASTS_SCORED
+		dataType: int64
+		formatString: 0
+		lineageTag: 11a5977b-aada-5679-90cd-ce0e9eda1018
+		summarizeBy: none
+		sourceColumn: FORECASTS_SCORED
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEAN_ABS_PCT_ERROR
+		dataType: double
+		formatString: 0.0
+		lineageTag: 946c2fbd-4dc3-5862-b2f0-5298a563146c
+		summarizeBy: none
+		sourceColumn: MEAN_ABS_PCT_ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIAS_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2bffd03e-b1ab-51c9-8bed-64e792697ac3
+		summarizeBy: none
+		sourceColumn: BIAS_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column COVERAGE_80_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: ec79b4a8-761c-5d55-b2b0-b2af1f2b7b39
+		summarizeBy: none
+		sourceColumn: COVERAGE_80_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column WORST_ABS_PCT_ERROR
+		dataType: double
+		formatString: 0.0
+		lineageTag: 52842497-7e42-5ac3-ae80-8f11800a5cb7
+		summarizeBy: none
+		sourceColumn: WORST_ABS_PCT_ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANK_IN_COMPONENT
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cba1dde-f1ff-5694-b185-cf57ffda8e3b
+		summarizeBy: none
+		sourceColumn: RANK_IN_COMPONENT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_MODEL_SCOREBOARD = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_model_scoreboard.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"COMPONENT", type text}, {"MODEL", type text}, {"ROLE", type text}, {"FORECASTS_SCORED", Int64.Type}, {"MEAN_ABS_PCT_ERROR", type number}, {"BIAS_PCT", type number}, {"COVERAGE_80_PCT", type number}, {"WORST_ABS_PCT_ERROR", type number}, {"RANK_IN_COMPONENT", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

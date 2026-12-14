@@ -1,0 +1,368 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ccc327f0ef2f5d65ae23",
+  "position": {
+    "x": 20,
+    "y": 90,
+    "z": 1000,
+    "height": 330,
+    "width": 1240,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "COMPONENT"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.COMPONENT",
+              "nativeQueryRef": "COMPONENT",
+              "displayName": "What is forecast"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "MODEL"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.MODEL",
+              "nativeQueryRef": "MODEL",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "ROLE"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.ROLE",
+              "nativeQueryRef": "ROLE",
+              "displayName": "Role"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "FORECASTS_SCORED"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.FORECASTS_SCORED",
+              "nativeQueryRef": "FORECASTS_SCORED",
+              "displayName": "Forecasts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "MEAN_ABS_PCT_ERROR"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.MEAN_ABS_PCT_ERROR",
+              "nativeQueryRef": "MEAN_ABS_PCT_ERROR",
+              "displayName": "Average miss %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "BIAS_PCT"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.BIAS_PCT",
+              "nativeQueryRef": "BIAS_PCT",
+              "displayName": "Bias %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "COVERAGE_80_PCT"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.COVERAGE_80_PCT",
+              "nativeQueryRef": "COVERAGE_80_PCT",
+              "displayName": "In 80% band %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "WORST_ABS_PCT_ERROR"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.WORST_ABS_PCT_ERROR",
+              "nativeQueryRef": "WORST_ABS_PCT_ERROR",
+              "displayName": "Worst miss %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_MODEL_SCOREBOARD"
+                    }
+                  },
+                  "Property": "RANK_IN_COMPONENT"
+                }
+              },
+              "queryRef": "V_MODEL_SCOREBOARD.RANK_IN_COMPONENT",
+              "nativeQueryRef": "RANK_IN_COMPONENT",
+              "displayName": "Rank"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "V_MODEL_SCOREBOARD"
+                  }
+                },
+                "Property": "COMPONENT"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.COMPONENT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "240D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.MODEL"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.ROLE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.FORECASTS_SCORED"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.MEAN_ABS_PCT_ERROR"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.BIAS_PCT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.COVERAGE_80_PCT"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.WORST_ABS_PCT_ERROR"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "V_MODEL_SCOREBOARD.RANK_IN_COMPONENT"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model scoreboard'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

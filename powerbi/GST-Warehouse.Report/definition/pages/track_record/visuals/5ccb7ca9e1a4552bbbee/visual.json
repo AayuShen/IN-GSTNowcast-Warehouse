@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "5ccb7ca9e1a4552bbbee",
+  "position": {
+    "x": 20,
+    "y": 215,
+    "z": 5000,
+    "height": 485,
+    "width": 820,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "MONTH_START"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.MONTH_START",
+              "nativeQueryRef": "MONTH_START",
+              "displayName": "Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "Actual (Rs cr)"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.Actual (Rs cr)",
+              "nativeQueryRef": "Actual (Rs cr)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "Forecast (Rs cr)"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.Forecast (Rs cr)",
+              "nativeQueryRef": "Forecast (Rs cr)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "80% band low"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.80% band low",
+              "nativeQueryRef": "80% band low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "V_BACKTEST_TRACKER"
+                    }
+                  },
+                  "Property": "80% band high"
+                }
+              },
+              "queryRef": "V_BACKTEST_TRACKER.80% band high",
+              "nativeQueryRef": "80% band high"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'National total: actual against forecast, with the 80% band'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

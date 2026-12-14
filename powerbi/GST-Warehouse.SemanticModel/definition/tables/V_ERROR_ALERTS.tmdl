@@ -1,0 +1,99 @@
+table V_ERROR_ALERTS
+	lineageTag: f8cc9f03-042c-5135-bf20-e828a3755007
+
+	measure 'Alerts' = COUNTROWS ( V_ERROR_ALERTS )
+		formatString: #,0
+		lineageTag: e3bc9dc3-1470-519e-9e9a-2d970f676908
+
+	measure 'High alerts' = CALCULATE ( COUNTROWS ( V_ERROR_ALERTS ), V_ERROR_ALERTS[SEVERITY] = "high" )
+		formatString: #,0
+		lineageTag: 82fa14f2-2332-5ca2-a6fb-96a94f16e725
+
+	column SOURCE
+		dataType: string
+		lineageTag: 989facac-a1dc-57c7-b471-aad0c44a6ea5
+		summarizeBy: none
+		sourceColumn: SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_START
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: ab94cb9f-b215-5dde-a864-796a9b1a8d43
+		summarizeBy: none
+		sourceColumn: MONTH_START
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPONENT
+		dataType: string
+		lineageTag: d9794ef7-e5ac-5f66-ba04-ff0ab03e2c89
+		summarizeBy: none
+		sourceColumn: COMPONENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIT_CODE
+		dataType: string
+		lineageTag: b16157ea-6fd3-58e9-a8ed-9ecab61563e8
+		summarizeBy: none
+		sourceColumn: UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODEL
+		dataType: string
+		lineageTag: 1e90f6fc-20e1-52de-9a19-cb7371f1f7da
+		summarizeBy: none
+		sourceColumn: MODEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROLE
+		dataType: string
+		lineageTag: 3523e386-95bc-5ee1-830a-c2516ead698a
+		summarizeBy: none
+		sourceColumn: ROLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCT_ERROR
+		dataType: double
+		formatString: 0.0
+		lineageTag: d087aa3b-59a7-5dd7-9c4c-bc61b2cedebb
+		summarizeBy: none
+		sourceColumn: PCT_ERROR
+
+		annotation SummarizationSetBy = Automatic
+
+	column LIMIT_PCT
+		dataType: double
+		formatString: 0.0
+		lineageTag: dd3216f7-48fd-5402-8646-b7020e3a8233
+		summarizeBy: none
+		sourceColumn: LIMIT_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEVERITY
+		dataType: string
+		lineageTag: 8c46017b-ba66-5900-98bb-930c69f8b147
+		summarizeBy: none
+		sourceColumn: SEVERITY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_ERROR_ALERTS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\v_error_alerts.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Upper = Table.TransformColumnNames(Headers, Text.Upper),
+				    Blanks = Table.TransformColumns(Upper, List.Transform(Table.ColumnNames(Upper), each {_, each if _ = "" then null else _})),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"SOURCE", type text}, {"MONTH_START", type date}, {"COMPONENT", type text}, {"UNIT_CODE", type text}, {"MODEL", type text}, {"ROLE", type text}, {"PCT_ERROR", type number}, {"LIMIT_PCT", type number}, {"SEVERITY", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
