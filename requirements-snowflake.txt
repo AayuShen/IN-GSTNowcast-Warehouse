@@ -1,0 +1,3 @@
+-r requirements.txt
+snowflake-connector-python[pandas]>=3.12
+cryptography>=42

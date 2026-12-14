@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and keys: never commit
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+rsa_key*
+
+# Local warehouse file and exports (rebuilt on demand)
+*.duckdb
+*.duckdb.wal
+exports/
+
+# Power BI / Tableau local work files can be large; commit them on purpose, not by accident
+*.pbix.bak

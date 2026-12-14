@@ -1,0 +1,29 @@
+// Measures for the Power BI report. Paste each one into "New measure".
+// Table and column names are UPPER CASE because that is how Snowflake returns them.
+// Tables used: V_NATIONAL_MONTHLY, V_BACKTEST_TRACKER, V_FORECAST_VS_ACTUAL, V_ERROR_ALERTS, V_STATE_GROWTH.
+
+Gross GST (Rs cr) = SUM ( V_NATIONAL_MONTHLY[GROSS_GST_CR] )
+
+Latest month = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+
+Latest YoY % =
+VAR latest = MAX ( V_NATIONAL_MONTHLY[MONTH_START] )
+RETURN
+    CALCULATE ( MAX ( V_NATIONAL_MONTHLY[YOY_PCT] ), V_NATIONAL_MONTHLY[MONTH_START] = latest )
+
+Backtest average miss % = AVERAGE ( V_BACKTEST_TRACKER[ABS_PCT_ERROR] )
+
+// Share of months where the real number fell inside the 80% band. Close to 80 is good.
+Band coverage % =
+DIVIDE (
+    COUNTROWS ( FILTER ( V_BACKTEST_TRACKER, V_BACKTEST_TRACKER[IN80] = TRUE () ) ),
+    COUNTROWS ( V_BACKTEST_TRACKER )
+) * 100
+
+Live average miss % = AVERAGE ( V_FORECAST_VS_ACTUAL[ABS_PCT_ERROR] )
+
+Forecasts scored = COUNTROWS ( V_FORECAST_VS_ACTUAL )
+
+Alerts = COUNTROWS ( V_ERROR_ALERTS )
+
+High alerts = CALCULATE ( COUNTROWS ( V_ERROR_ALERTS ), V_ERROR_ALERTS[SEVERITY] = "high" )
