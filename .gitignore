@@ -22,3 +22,7 @@ exports/
 # Power BI project: the data cache and per-user settings stay local
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Tableau extracts are rebuilt by scripts/build_tableau_workbook.py and packed into the .twbx
+build/
+hyperd*.log

@@ -44,12 +44,20 @@ The tables read from the folder set in the `ExportFolder` parameter (`E:\Project
 ![States](img/powerbi-4-states.jpg)
 ![Alerts](img/powerbi-5-alerts.jpg)
 
-## Switching the source to Snowflake
+## Reading from Snowflake instead
 
-Column names are upper case in every table, the same as Snowflake returns them, so only the Power Query source step changes:
+Column names are upper case in every table, the same as Snowflake returns them, so only the Power Query source step changes. The build script can write that version:
+
+```powershell
+.venv\Scripts\python.exe scripts\build_powerbi_project.py --source snowflake
+```
+
+Each table then reads its view from `GSTNOWCAST.ANALYTICS` with `Snowflake.Databases(...)`, using the server, warehouse and role from `.env`. The measures and charts don't change, and the tables are still imported, so the warehouse only runs during a refresh.
 
 1. Load the warehouse into Snowflake first ([snowflake-setup.md](snowflake-setup.md)).
-2. In **Transform data**, for each table, replace the first steps (from `Source` down to `Blanks`) with **Get data → Snowflake**. Use server `<account identifier>.snowflakecomputing.com`, warehouse `GST_WH`, then pick the view of the same name in `GSTNOWCAST → ANALYTICS`.
-3. Choose **Import**, so the report doesn't keep the warehouse running.
+2. Build with `--source snowflake`, open the project, and click **Refresh now**.
+3. In the sign-in box, choose **KeyPair**. Enter your Snowflake user name, paste the private key text (the whole `.p8` file, including its BEGIN and END lines), and its passphrase. Copy them from the files with `Set-Clipboard`, so they never sit in a chat or a document.
 
-The measures and charts don't change. Until this is done, the report reads the CSV exports. Don't describe it as connected to Snowflake before then.
+**Don't commit a project built this way.** It holds your account identifier. Close Power BI without saving, rebuild with the default source, and check `git status` before committing.
+
+This was done on 21 Dec 2026 against the trial account. Screenshots are in [snowflake-run.md](snowflake-run.md#6-power-bi-reading-from-snowflake).

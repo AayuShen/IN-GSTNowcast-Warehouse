@@ -5,16 +5,23 @@ A PBIP is a folder of plain text files that Power BI Desktop opens like a .pbix:
   powerbi/GST-Warehouse.SemanticModel/   tables, Power Query, measures (TMDL)
   powerbi/GST-Warehouse.Report/          pages and charts (PBIR JSON)
 
-The tables read the CSV files that `python -m warehouse.export` writes to exports/.
-Column names are made UPPER CASE, the same as Snowflake returns them, so switching
-the source to Snowflake later only changes the Power Query step, not the report.
+By default the tables read the CSV files that `python -m warehouse.export` writes to
+exports/. Column names are made UPPER CASE, the same as Snowflake returns them, so the
+Snowflake source only changes the Power Query step, not the report:
 
-Run:  python scripts/build_powerbi_project.py [--exports PATH] [--theme PATH]
+  --source snowflake   each table reads its view from GSTNOWCAST.ANALYTICS in Snowflake.
+                       The server comes from SNOWFLAKE_ACCOUNT in .env. Don't commit a
+                       project built this way: it holds the account identifier. Rebuild
+                       with the default (CSV) source before committing.
+
+Run:  python scripts/build_powerbi_project.py [--exports PATH] [--theme PATH] [--source csv|snowflake]
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
 import shutil
 import uuid
 from pathlib import Path
@@ -138,7 +145,7 @@ def format_string(name: str, dtype: str) -> str | None:
     return None
 
 
-def table_tmdl(view: str, df: pd.DataFrame) -> str:
+def table_tmdl(view: str, df: pd.DataFrame, source: str = "csv") -> str:
     table = view.upper()
     cols = [c.upper() for c in df.columns]
     df.columns = cols
@@ -169,7 +176,29 @@ def table_tmdl(view: str, df: pd.DataFrame) -> str:
         lines.append("\t\tannotation SummarizationSetBy = Automatic")
         lines.append("")
     type_list = ", ".join(f'{{"{c}", {types[c][1]}}}' for c in cols)
-    m = [
+    if source == "snowflake":
+        m = [
+            "let",
+            '    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = SnowflakeRole]),',
+            '    Database = Source{[Name = "GSTNOWCAST", Kind = "Database"]}[Data],',
+            '    Schema = Database{[Name = "ANALYTICS", Kind = "Schema"]}[Data],',
+            f'    View = Schema{{[Name = "{table}", Kind = "View"]}}[Data],',
+            f'    Typed = Table.TransformColumnTypes(View, {{{type_list}}}, "en-US")',
+            "in",
+            "    Typed",
+        ]
+    else:
+        m = csv_m(view, type_list)
+    lines.append(f"\tpartition {table} = m")
+    lines.append("\t\tmode: import")
+    lines.append("\t\tsource =")
+    lines += [f"\t\t\t\t{x}" for x in m]
+    lines += ["", "\tannotation PBI_ResultType = Table", ""]
+    return "\n".join(lines)
+
+
+def csv_m(view: str, type_list: str) -> list[str]:
+    return [
         "let",
         f'    Source = Csv.Document(File.Contents(ExportFolder & "\\{view}.csv"), '
         '[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
@@ -181,15 +210,25 @@ def table_tmdl(view: str, df: pd.DataFrame) -> str:
         "in",
         "    Typed",
     ]
-    lines.append(f"\tpartition {table} = m")
-    lines.append("\t\tmode: import")
-    lines.append("\t\tsource =")
-    lines += [f"\t\t\t\t{x}" for x in m]
-    lines += ["", "\tannotation PBI_ResultType = Table", ""]
-    return "\n".join(lines)
 
 
-def write_semantic_model(exports: Path) -> None:
+def snowflake_settings() -> dict[str, str]:
+    """Server, warehouse and role for the Snowflake source, from .env (git-ignored)."""
+    sys.path.insert(0, str(REPO))
+    from warehouse.config import load_env
+
+    load_env()
+    account = os.environ.get("SNOWFLAKE_ACCOUNT")
+    if not account:
+        raise SystemExit("SNOWFLAKE_ACCOUNT is not set. Fill in .env first (see docs/snowflake-setup.md).")
+    return {
+        "SnowflakeServer": f"{account.lower()}.snowflakecomputing.com",
+        "SnowflakeWarehouse": os.environ.get("SNOWFLAKE_WAREHOUSE", "GST_WH").upper(),
+        "SnowflakeRole": os.environ.get("SNOWFLAKE_ROLE", "GST_LOADER").upper(),
+    }
+
+
+def write_semantic_model(exports: Path, source: str = "csv") -> None:
     root = OUT / f"{NAME}.SemanticModel"
     d = root / "definition"
     (d / "tables").mkdir(parents=True, exist_ok=True)
@@ -198,26 +237,31 @@ def write_semantic_model(exports: Path) -> None:
         "version": "4.2", "settings": {}})
     (d / "database.tmdl").write_text("database\n\tcompatibilityLevel: 1600\n\n", encoding="utf-8")
     tables = [v.upper() for v in VIEWS]
+    params = ["SnowflakeServer", "SnowflakeWarehouse", "SnowflakeRole"] if source == "snowflake" else ["ExportFolder"]
     model = [
         "model Model", "\tculture: en-US", "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
         "\tsourceQueryCulture: en-US", "\tdataAccessOptions", "\t\tlegacyRedirects", "\t\treturnErrorValuesAsNull", "",
         "annotation __PBI_TimeIntelligenceEnabled = 0", "",
-        "annotation PBI_QueryOrder = " + json.dumps(["ExportFolder"] + tables, separators=(",", ":")), "",
+        "annotation PBI_QueryOrder = " + json.dumps(params + tables, separators=(",", ":")), "",
     ]
     model += [f"ref table {t}" for t in tables]
     model += ["", "ref cultureInfo en-US", ""]
     (d / "model.tmdl").write_text("\n".join(model), encoding="utf-8")
-    folder = str(exports).replace("/", "\\")
-    (d / "expressions.tmdl").write_text(
-        f'expression ExportFolder = "{folder}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'
-        f"\tlineageTag: {guid('ExportFolder')}\n\n\tannotation PBI_ResultType = Text\n\n", encoding="utf-8")
+    if source == "snowflake":
+        values = snowflake_settings()
+    else:
+        values = {"ExportFolder": str(exports).replace("/", "\\")}
+    (d / "expressions.tmdl").write_text("".join(
+        f'expression {k} = "{v}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'
+        f"\tlineageTag: {guid(k)}\n\n\tannotation PBI_ResultType = Text\n\n" for k, v in values.items()),
+        encoding="utf-8")
     (d / "cultures").mkdir(exist_ok=True)
     (d / "cultures" / "en-US.tmdl").write_text("cultureInfo en-US\n\n", encoding="utf-8")
     for old in (d / "tables").glob("*.tmdl"):
         old.unlink()
     for v in VIEWS:
         df = pd.read_csv(exports / f"{v}.csv")
-        (d / "tables" / f"{v.upper()}.tmdl").write_text(table_tmdl(v, df), encoding="utf-8")
+        (d / "tables" / f"{v.upper()}.tmdl").write_text(table_tmdl(v, df, source), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- report helpers
@@ -499,11 +543,13 @@ def main() -> None:
     ap.add_argument("--exports", type=Path, default=REPO / "exports")
     ap.add_argument("--theme", type=Path, default=DEFAULT_THEME, help="folder with Power BI's CY*.json base themes")
     ap.add_argument("--page", help="page to open on (overview, track_record, models, states, alerts)")
+    ap.add_argument("--source", choices=["csv", "snowflake"], default="csv",
+                    help="where the tables read from (default csv; don't commit a snowflake build)")
     args = ap.parse_args()
     missing = [v for v in VIEWS if not (args.exports / f"{v}.csv").exists()]
     if missing:
         raise SystemExit(f"Missing exports {missing}. Run: python -m warehouse.export")
-    write_semantic_model(args.exports.resolve())
+    write_semantic_model(args.exports.resolve(), args.source)
     write_measures_dax()
     write_report(args.theme, args.page)
     write_json(OUT / f"{NAME}.pbip", {

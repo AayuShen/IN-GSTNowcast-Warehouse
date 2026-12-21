@@ -54,13 +54,27 @@ The first load turned up one real bug: Snowflake's pandas loader read timestamps
 
 ![Snowflake: the warehouse views and a backtest query](docs/img/snowflake-1-query.jpg)
 
-More screenshots from the run (the warehouse, the load history, every table, all 13 checks, and the views) are in [docs/snowflake-run.md](docs/snowflake-run.md).
+It also uses three features that only Snowflake has:
+
+- **A spending cap:** a resource monitor stops the warehouse at 10 credits a month.
+- **Checks on a schedule:** a Task runs the 13 data checks inside Snowflake each month and keeps the results.
+- **Clone and Time Travel:** a zero-copy clone of the reporting schema, a deliberate mistake in it (20 rows deleted, a table dropped), and both undone with Time Travel.
+
+More screenshots from the run (the warehouse, the load history, every table, all 13 checks, the views and the three features) are in [docs/snowflake-run.md](docs/snowflake-run.md#7-features-only-snowflake-has).
 
 ## Power BI report
 
 Five pages: overview, forecast track record, model scoreboard, states and alerts. It's saved as a Power BI Project (plain text files) and written by `scripts/build_powerbi_project.py`. See [docs/powerbi.md](docs/powerbi.md).
 
+It reads the CSV exports by default, so it works with no cloud account. The same report can read straight from Snowflake (`--source snowflake`); that was done on 21 Dec 2026, and Snowflake's query history shows Power BI reading all 10 views ([screenshots](docs/snowflake-run.md#6-power-bi-reading-from-snowflake)).
+
 ![Forecast track record page](docs/img/powerbi-2-track-record.jpg)
+
+## Tableau dashboard
+
+Two dashboards. **Forecasts and states** has the two charts the Power BI report doesn't: a map of India coloured by each state's growth, and the forecast against the actual figure with its 80% range. **GST at a glance** has the monthly total, the financial-year totals, the fastest-growing states and the backtest miss. Tableau Public can't connect to Snowflake, so it reads the CSV exports. `scripts/build_tableau_workbook.py` writes the workbook and packs it with its data. See [docs/tableau.md](docs/tableau.md).
+
+![Tableau: map of state growth, and forecast against actual](docs/img/tableau-3-forecasts-and-states.jpg)
 
 ## Run it
 
@@ -93,8 +107,9 @@ The load reads from `E:\Projects\IN-GSTNowcast` by default. Set `GST_PROJECT_DIR
 
 - [x] Warehouse layers, views and checks, tested on DuckDB with the real data
 - [x] First load into Snowflake (21 Dec 2026, all checks pass, results match DuckDB)
-- [x] Power BI report (reads the CSV exports for now, not Snowflake)
-- [ ] Tableau Public dashboard
+- [x] Snowflake-only features: spending cap, scheduled checks Task, clone and Time Travel (21 Dec 2026)
+- [x] Power BI report (reads the CSV exports by default; also run against Snowflake on 21 Dec 2026)
+- [x] Tableau Public dashboards, with a state map and a forecast chart (built 21 Dec 2026 from the CSV exports; not published yet)
 
 ## Folder map
 
@@ -104,10 +119,11 @@ sql/20_dimensions.sql    dimensions
 sql/30_facts.sql         facts
 sql/40_views.sql         views for reports
 sql/90_checks.sql        data checks
-sql/snowflake/           Snowflake-only SQL: setup (warehouse, database, role) and the screenshot queries
-warehouse/               Python: extract, backends (DuckDB, Snowflake), load, checks, export
+sql/snowflake/           Snowflake-only SQL: setup, spending cap, the checks Task, and the screenshot queries
+warehouse/               Python: extract, backends (DuckDB, Snowflake), load, checks, export, Snowflake-only features
 seeds/state_region.csv   my own grouping of states into regions (not an official one)
 tests/                   pytest: a small fake project with hand-checked answers, plus the real data
 powerbi/                 Power BI project: data model, 5 report pages, measures.dax
-scripts/                 refresh after the monthly run; make a Snowflake key pair; build the Power BI project
+tableau/                 Tableau workbook: GST-Warehouse.twb (XML) and GST-Warehouse.twbx (packed with data)
+scripts/                 refresh after the monthly run; make a Snowflake key pair; build the Power BI and Tableau files
 ```

@@ -1,0 +1,533 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Written by scripts/build_tableau_workbook.py. Edit the script, not this file. -->
+<workbook original-version='18.1' source-build='2024.1.0 (20241.24.0312.0830)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption="National monthly" inline='true' name="federated.gst_national" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v_national_monthly.csv" name="textscan.gst_national">
+            <connection class='textscan' directory="E:/Projects/IN-GSTNowcast-Warehouse/exports" filename="v_national_monthly.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.gst_national" name="v_national_monthly.csv" table="[v_national_monthly#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Date" datatype="date" name="[month_start]" role="dimension" type="ordinal" />
+      <column caption="Financial year" datatype="string" name="[fiscal_label]" role="dimension" type="nominal" />
+      <column caption="Gross GST (Rs cr)" datatype="real" name="[gross_gst_cr]" role="measure" type="quantitative" />
+      <column caption="Growth on a year earlier (%)" datatype="real" name="[yoy_pct]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname="Data/Extracts/gst_national.hyper" default-settings='hyper' schema='Extract' tablename='Extract' update-time=''>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Financial year totals" inline='true' name="federated.gst_fy" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v_fiscal_year_totals.csv" name="textscan.gst_fy">
+            <connection class='textscan' directory="E:/Projects/IN-GSTNowcast-Warehouse/exports" filename="v_fiscal_year_totals.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.gst_fy" name="v_fiscal_year_totals.csv" table="[v_fiscal_year_totals#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Financial year" datatype="string" name="[fiscal_label]" role="dimension" type="nominal" />
+      <column caption="Gross GST (Rs cr)" datatype="real" name="[gross_gst_cr]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname="Data/Extracts/gst_fy.hyper" default-settings='hyper' schema='Extract' tablename='Extract' update-time=''>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="States, latest month" inline='true' name="federated.gst_states" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v_state_latest.csv" name="textscan.gst_states">
+            <connection class='textscan' directory="E:/Projects/IN-GSTNowcast-Warehouse/exports" filename="v_state_latest.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.gst_states" name="v_state_latest.csv" table="[v_state_latest#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="State" datatype="string" name="[state_name]" role="dimension" type="nominal" />
+      <column caption="Region" datatype="string" name="[region]" role="dimension" type="nominal" />
+      <column caption="Growth on a year earlier (%)" datatype="real" name="[yoy_pct]" role="measure" type="quantitative" />
+      <column caption="Rank" datatype="real" name="[yoy_rank]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname="Data/Extracts/gst_states.hyper" default-settings='hyper' schema='Extract' tablename='Extract' update-time=''>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="State map, latest month" inline='true' name="federated.gst_statemap" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v_state_latest.csv" name="textscan.gst_statemap">
+            <connection class='textscan' directory="E:/Projects/IN-GSTNowcast-Warehouse/exports" filename="v_state_latest.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.gst_statemap" name="v_state_latest.csv" table="[v_state_latest#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="State" datatype="string" name="[map_name]" role="dimension" semantic-role="[State].[Name]" type="nominal" />
+      <column caption="Country" datatype="string" name="[country]" role="dimension" semantic-role="[Country].[Name]" type="nominal" />
+      <column caption="State (warehouse name)" datatype="string" name="[state_name]" role="dimension" type="nominal" />
+      <column caption="Region" datatype="string" name="[region]" role="dimension" type="nominal" />
+      <column caption="Growth on a year earlier (%)" datatype="real" name="[yoy_pct]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname="Data/Extracts/gst_statemap.hyper" default-settings='hyper' schema='Extract' tablename='Extract' update-time=''>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Backtest tracker, national" inline='true' name="federated.gst_backtest" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v_backtest_tracker.csv" name="textscan.gst_backtest">
+            <connection class='textscan' directory="E:/Projects/IN-GSTNowcast-Warehouse/exports" filename="v_backtest_tracker.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.gst_backtest" name="v_backtest_tracker.csv" table="[v_backtest_tracker#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Date" datatype="date" name="[month_start]" role="dimension" type="ordinal" />
+      <column caption="Miss (%)" datatype="real" name="[abs_pct_error]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname="Data/Extracts/gst_backtest.hyper" default-settings='hyper' schema='Extract' tablename='Extract' update-time=''>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Forecast against actual, national" inline='true' name="federated.gst_band" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="v_backtest_tracker.csv" name="textscan.gst_band">
+            <connection class='textscan' directory="E:/Projects/IN-GSTNowcast-Warehouse/exports" filename="v_backtest_tracker.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.gst_band" name="v_backtest_tracker.csv" table="[v_backtest_tracker#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Date" datatype="date" name="[month_start]" role="dimension" type="ordinal" />
+      <column caption="Line" datatype="string" name="[line]" role="dimension" type="nominal" />
+      <column caption="Edge of range" datatype="string" name="[edge]" role="dimension" type="nominal" />
+      <column caption="Gross GST (Rs cr)" datatype="real" name="[value_cr]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection class='hyper' dbname="Data/Extracts/gst_band.hyper" default-settings='hyper' schema='Extract' tablename='Extract' update-time=''>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+        </connection>
+      </extract>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Gross GST each month">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="National monthly" name="federated.gst_national" />
+          </datasources>
+          <datasource-dependencies datasource="federated.gst_national">
+            <column caption="Gross GST (Rs cr)" datatype="real" name="[gross_gst_cr]" role="measure" type="quantitative" />
+            <column caption="Date" datatype="date" name="[month_start]" role="dimension" type="ordinal" />
+            <column-instance column="[month_start]" derivation="Month-Trunc" name="[tmn:month_start:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[gross_gst_cr]" derivation="Sum" name="[sum:gross_gst_cr:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Line" />
+          </pane>
+        </panes>
+        <rows>[federated.gst_national].[sum:gross_gst_cr:qk]</rows>
+        <cols>[federated.gst_national].[tmn:month_start:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Total by financial year">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Financial year totals" name="federated.gst_fy" />
+          </datasources>
+          <datasource-dependencies datasource="federated.gst_fy">
+            <column caption="Financial year" datatype="string" name="[fiscal_label]" role="dimension" type="nominal" />
+            <column caption="Gross GST (Rs cr)" datatype="real" name="[gross_gst_cr]" role="measure" type="quantitative" />
+            <column-instance column="[fiscal_label]" derivation="None" name="[none:fiscal_label:nk]" pivot='key' type="nominal" />
+            <column-instance column="[gross_gst_cr]" derivation="Sum" name="[sum:gross_gst_cr:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+          </pane>
+        </panes>
+        <rows>[federated.gst_fy].[none:fiscal_label:nk]</rows>
+        <cols>[federated.gst_fy].[sum:gross_gst_cr:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Fastest-growing states">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="States, latest month" name="federated.gst_states" />
+          </datasources>
+          <datasource-dependencies datasource="federated.gst_states">
+            <column caption="Region" datatype="string" name="[region]" role="dimension" type="nominal" />
+            <column caption="State" datatype="string" name="[state_name]" role="dimension" type="nominal" />
+            <column caption="Growth on a year earlier (%)" datatype="real" name="[yoy_pct]" role="measure" type="quantitative" />
+            <column-instance column="[state_name]" derivation="None" name="[none:state_name:nk]" pivot='key' type="nominal" />
+            <column-instance column="[yoy_pct]" derivation="Sum" name="[sum:yoy_pct:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[region]" derivation="None" name="[none:region:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <sort class='computed' column="[federated.gst_states].[none:state_name:nk]" direction='DESC' using="[federated.gst_states].[sum:yoy_pct:qk]" />
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.gst_states].[none:region:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.gst_states].[none:state_name:nk]</rows>
+        <cols>[federated.gst_states].[sum:yoy_pct:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Backtest miss % by month">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Backtest tracker, national" name="federated.gst_backtest" />
+          </datasources>
+          <datasource-dependencies datasource="federated.gst_backtest">
+            <column caption="Miss (%)" datatype="real" name="[abs_pct_error]" role="measure" type="quantitative" />
+            <column caption="Date" datatype="date" name="[month_start]" role="dimension" type="ordinal" />
+            <column-instance column="[month_start]" derivation="Month-Trunc" name="[tmn:month_start:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[abs_pct_error]" derivation="Sum" name="[sum:abs_pct_error:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+          </pane>
+        </panes>
+        <rows>[federated.gst_backtest].[sum:abs_pct_error:qk]</rows>
+        <cols>[federated.gst_backtest].[tmn:month_start:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Growth by state">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="State map, latest month" name="federated.gst_statemap" />
+          </datasources>
+          <mapsources>
+            <mapsource name='Tableau' />
+          </mapsources>
+          <datasource-dependencies datasource="federated.gst_statemap">
+            <column caption="Country" datatype="string" name="[country]" role="dimension" semantic-role="[Country].[Name]" type="nominal" />
+            <column caption="State" datatype="string" name="[map_name]" role="dimension" semantic-role="[State].[Name]" type="nominal" />
+            <column caption="Growth on a year earlier (%)" datatype="real" name="[yoy_pct]" role="measure" type="quantitative" />
+            <column-instance column="[yoy_pct]" derivation="Sum" name="[sum:yoy_pct:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[country]" derivation="None" name="[none:country:nk]" pivot='key' type="nominal" />
+            <column-instance column="[map_name]" derivation="None" name="[none:map_name:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Multipolygon" />
+            <encodings>
+              <color column="[federated.gst_statemap].[sum:yoy_pct:qk]" />
+              <lod column="[federated.gst_statemap].[none:country:nk]" />
+              <lod column="[federated.gst_statemap].[none:map_name:nk]" />
+              <geometry column="[federated.gst_statemap].[Geometry (generated)]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.gst_statemap].[Latitude (generated)]</rows>
+        <cols>[federated.gst_statemap].[Longitude (generated)]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Forecast against actual">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Forecast against actual, national" name="federated.gst_band" />
+          </datasources>
+          <datasource-dependencies datasource="federated.gst_band">
+            <column caption="Edge of range" datatype="string" name="[edge]" role="dimension" type="nominal" />
+            <column caption="Line" datatype="string" name="[line]" role="dimension" type="nominal" />
+            <column caption="Date" datatype="date" name="[month_start]" role="dimension" type="ordinal" />
+            <column caption="Gross GST (Rs cr)" datatype="real" name="[value_cr]" role="measure" type="quantitative" />
+            <column-instance column="[month_start]" derivation="Month-Trunc" name="[tmn:month_start:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[value_cr]" derivation="Sum" name="[sum:value_cr:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[line]" derivation="None" name="[none:line:nk]" pivot='key' type="nominal" />
+            <column-instance column="[edge]" derivation="None" name="[none:edge:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field="[federated.gst_band].[sum:value_cr:qk]" field-type='quantitative' max='260000' min='100000' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[federated.gst_band].[none:line:nk]" />
+              <lod column="[federated.gst_band].[none:edge:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.gst_band].[sum:value_cr:qk]</rows>
+        <cols>[federated.gst_band].[tmn:month_start:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="GST at a glance">
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='12000' id='2' type-v2='text' w='100000' x='0' y='0'>
+            <formatted-text>
+              <run bold='true' fontsize='18'>India GST at a glance</run>
+              <run>Æ&#10;</run>
+              <run fontsize='10'>Gross GST in Rs crore, from the IN-GSTNowcast warehouse. States: the 12 fastest-growing on a year earlier, in the latest month.</run>
+              <run>Æ&#10;</run>
+              <run fontsize='10'>Backtest miss: how far the model was off on past months it had not seen (national total, COVID months left out).</run>
+            </formatted-text>
+          </zone>
+          <zone h='44000' id='3' name="Gross GST each month" w='60000' x='0' y='12000' />
+          <zone h='44000' id='4' name="Total by financial year" w='40000' x='60000' y='12000' />
+          <zone h='44000' id='5' name="Fastest-growing states" w='40000' x='0' y='56000' />
+          <zone h='44000' id='6' name="Backtest miss % by month" w='50000' x='50000' y='56000' />
+          <zone h='44000' id='7' name="Fastest-growing states" pane-specification-id='0' param="[federated.gst_states].[none:region:nk]" type-v2='color' w='10000' x='40000' y='56000' />
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="Forecasts and states">
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='12000' id='2' type-v2='text' w='100000' x='0' y='0'>
+            <formatted-text>
+              <run bold='true' fontsize='18'>Where GST is growing, and how close the forecasts came</run>
+              <run>Æ&#10;</run>
+              <run fontsize='10'>Map: each state's growth on a year earlier in the latest month (Ladakh is counted with Jammu and Kashmir).</run>
+              <run>Æ&#10;</run>
+              <run fontsize='10'>Right: the model's forecast for each month against what came in, with its 80% range (national total, from 2023).</run>
+            </formatted-text>
+          </zone>
+          <zone h='88000' id='3' name="Growth by state" w='45000' x='0' y='12000' />
+          <zone h='30000' id='4' name="Growth by state" pane-specification-id='0' param="[federated.gst_statemap].[sum:yoy_pct:qk]" type-v2='color' w='8000' x='37000' y='12000' />
+          <zone h='88000' id='5' name="Forecast against actual" w='43000' x='45000' y='12000' />
+          <zone h='40000' id='6' name="Forecast against actual" pane-specification-id='0' param="[federated.gst_band].[none:line:nk]" type-v2='color' w='12000' x='88000' y='12000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name="Gross GST each month">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name="Total by financial year">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name="Fastest-growing states">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name="Backtest miss % by month">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name="Growth by state">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' name="Forecast against actual">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='dashboard' name="GST at a glance">
+      <viewpoints>
+        <viewpoint name="Gross GST each month" />
+        <viewpoint name="Total by financial year" />
+        <viewpoint name="Fastest-growing states" />
+        <viewpoint name="Backtest miss % by month" />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='dashboard' maximized='true' name="Forecasts and states">
+      <viewpoints>
+        <viewpoint name="Growth by state" />
+        <viewpoint name="Forecast against actual" />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+  </windows>
+</workbook>

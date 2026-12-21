@@ -48,3 +48,39 @@ from table(gstnowcast.information_schema.query_history(result_limit => 10000))
 where query_text ilike 'COPY INTO%' and query_text ilike '%LANDING%'
 order by start_time desc
 limit 9;
+
+-- Power BI Desktop refreshing the report straight from Snowflake: one read per warehouse view (times in IST)
+select to_char(convert_timezone('Asia/Kolkata', start_time), 'YYYY-MM-DD HH24:MI:SS') as start_ist,
+       regexp_substr(query_text, '"ANALYTICS"\\."(V_[A-Z_]+)"', 1, 1, 'e', 1) as view_read,
+       role_name, warehouse_name, execution_status, rows_produced
+from table(gstnowcast.information_schema.query_history(dateadd('hour', -3, current_timestamp()), result_limit => 1000))
+where query_text ilike 'select "%' and query_text ilike '%"GSTNOWCAST"."ANALYTICS"%'
+qualify row_number() over (partition by view_read order by start_time desc) = 1
+order by view_read;
+
+-- 9. Spending cap: the project warehouse and its resource monitor (run as the admin)
+use role accountadmin;
+show resource monitors like 'GST_MONTHLY_CAP';
+set rm = last_query_id();
+show warehouses like 'GST_WH';
+select w."name" as warehouse, w."resource_monitor", r."credit_quota", r."used_credits", r."notify_at", r."suspend_at", r."suspend_immediately_at"
+from table(result_scan(last_query_id())) w join table(result_scan($rm)) r on r."name" = w."resource_monitor";
+
+-- 10. The checks task, its schedule and its first run
+use role gst_loader;
+use database gstnowcast;
+show tasks like 'GST_MONTHLY_CHECKS' in schema gstnowcast.analytics;
+select t."name" as task, t."state" as task_state, t."schedule", t."warehouse", h.state as last_run,
+       to_char(convert_timezone('Asia/Kolkata', h.completed_time), 'YYYY-MM-DD HH24:MI:SS') as last_run_ist
+from table(result_scan(last_query_id())) t
+cross join table(information_schema.task_history(task_name => 'GST_MONTHLY_CHECKS')) h;
+
+-- 11. What the task stored
+select to_char(convert_timezone('Asia/Kolkata', checked_at), 'YYYY-MM-DD HH24:MI:SS') as checked_ist, data_check, kind, rows_breaking_rule
+from gstnowcast.analytics.check_history
+order by checked_at desc, data_check;
+
+-- 12. The clone and Time Travel steps
+select step_no, step, result, sql_run
+from gstnowcast.analytics_dev.restore_log
+order by step_no;
