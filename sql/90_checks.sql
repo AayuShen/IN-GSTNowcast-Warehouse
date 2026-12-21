@@ -69,3 +69,11 @@ select count(*) from (
     union all select 'backtest', count(*) from analytics.fact_backtest_error
 ) c
 where n = 0;
+
+-- check: timestamps_in_range hard: logged times fall between 2017 and 2100 (catches a loader reading the wrong time unit)
+select count(*) from (
+    select created_at as ts from landing.forecast_log
+    union all select scored_at from landing.forecast_scores
+    union all select forecast_created_at from landing.forecast_scores
+) t
+where ts is not null and (extract(year from ts) < 2017 or extract(year from ts) > 2100);

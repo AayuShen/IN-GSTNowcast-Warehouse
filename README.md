@@ -27,7 +27,7 @@ On the real data today: 113 months of national GST, 4,172 state-months, 851 logg
 
 ## Data checks
 
-`sql/90_checks.sql` holds 12 rules. A hard rule that fails stops the load. Examples:
+`sql/90_checks.sql` holds 13 rules. A hard rule that fails stops the load. Examples:
 
 - CGST + SGST + IGST adds up to the gross figure, nationally and for every state.
 - No month or state-month appears twice.
@@ -43,6 +43,16 @@ From the local build (DuckDB, 14 Dec 2026):
 - **Backtest, 2021 to Nov 2026, COVID months left out:** the national forecast was off by 3.0% on average. The actual fell inside the 80% band in 88% of months. The aim is about 80%, so the band is a little wide.
 - **Live scores, Nov 2026:** the main national forecast was off by 0.7%. The state SGST-after-settlement forecasts missed their 80% band far more often than the 1 in 5 expected: the main model for 15 of 34 states, the challenger for 17 of 34. It's only one month, but the bands may be too narrow, and that's worth a look in the main project.
 - **States:** only states with at least Rs 100 crore a month are ranked by growth. Lakshadweep collects a few crore a month and showed +535%, which says nothing useful.
+
+## Snowflake run
+
+Loaded into a Snowflake trial account (AWS Mumbai, X-Small warehouse) on 21 Dec 2026, signed in with a key pair and run as a project-only role (`GST_LOADER`). The load took under a minute, and all 13 checks passed.
+
+To confirm Snowflake and DuckDB give the same answers, I compared all 10 views from both. Row counts and the totals of every number column match.
+
+The first load turned up one real bug: Snowflake's pandas loader read timestamps in the wrong unit, so forecast log times showed the year 269661. The fix is one setting in `warehouse/backends.py`, and a new check (`timestamps_in_range`) now stops any load where this happens.
+
+![Snowflake: the warehouse views and a backtest query](docs/img/snowflake-1-query.jpg)
 
 ## Power BI report
 
@@ -80,7 +90,7 @@ The load reads from `E:\Projects\IN-GSTNowcast` by default. Set `GST_PROJECT_DIR
 ## Status
 
 - [x] Warehouse layers, views and checks, tested on DuckDB with the real data
-- [ ] First load into Snowflake
+- [x] First load into Snowflake (21 Dec 2026, all checks pass, results match DuckDB)
 - [x] Power BI report (reads the CSV exports for now, not Snowflake)
 - [ ] Tableau Public dashboard
 

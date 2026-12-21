@@ -213,6 +213,14 @@ def test_checks_catch_a_forecast_for_the_past(built):
     assert "forecasts_look_ahead" in failed
 
 
+def test_checks_catch_a_timestamp_in_the_wrong_unit(built):
+    # What the first Snowflake load did: nanoseconds read as microseconds, so the year became 269661.
+    built.run_script("update landing.forecast_log set created_at = timestamp '9999-01-01 00:00:00' "
+                     "where created_at = (select min(created_at) from landing.forecast_log)")
+    failed = {r.name for r in hard_failures(run_checks(built))}
+    assert "timestamps_in_range" in failed
+
+
 # ---------- export ----------
 
 def test_export_writes_one_csv_per_view(built, tmp_path):

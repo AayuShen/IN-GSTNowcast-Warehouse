@@ -127,6 +127,9 @@ class SnowflakeBackend:
             database=self.args["database"].upper(),
             quote_identifiers=False,
             auto_create_table=False,
+            # Without this, pandas timestamps (nanoseconds) are read as microseconds and land
+            # thousands of years in the future (year 269661 on the first real load).
+            use_logical_type=True,
         )
         if not ok or nrows != len(df):
             raise RuntimeError(f"Snowflake load into {schema}.{table} wrote {nrows} of {len(df)} rows")
