@@ -54,6 +54,8 @@ The first load turned up one real bug: Snowflake's pandas loader read timestamps
 
 ![Snowflake: the warehouse views and a backtest query](docs/img/snowflake-1-query.jpg)
 
+More screenshots from the run (the warehouse, the load history, every table, all 13 checks, and the views) are in [docs/snowflake-run.md](docs/snowflake-run.md).
+
 ## Power BI report
 
 Five pages: overview, forecast track record, model scoreboard, states and alerts. It's saved as a Power BI Project (plain text files) and written by `scripts/build_powerbi_project.py`. See [docs/powerbi.md](docs/powerbi.md).
@@ -102,7 +104,7 @@ sql/20_dimensions.sql    dimensions
 sql/30_facts.sql         facts
 sql/40_views.sql         views for reports
 sql/90_checks.sql        data checks
-sql/snowflake/           Snowflake-only setup (warehouse, database, role)
+sql/snowflake/           Snowflake-only SQL: setup (warehouse, database, role) and the screenshot queries
 warehouse/               Python: extract, backends (DuckDB, Snowflake), load, checks, export
 seeds/state_region.csv   my own grouping of states into regions (not an official one)
 tests/                   pytest: a small fake project with hand-checked answers, plus the real data

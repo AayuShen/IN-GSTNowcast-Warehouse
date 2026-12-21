@@ -35,4 +35,4 @@ Then copy `.env.example` to `.env` and fill in `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_U
 The output should match the local DuckDB run: the same row counts and every check `ok`. The first real run (21 Dec 2026) did, after one fix for timestamps, and every view matched DuckDB.
 
 ## 5. When the trial ends
-The SQL and Python stay in this repo, so the work isn't lost. Take screenshots of Snowsight (tables, a query, the warehouse) before the trial ends. The local DuckDB build keeps working with no account.
+The SQL and Python stay in this repo, so the work isn't lost. The screenshots from the first run are in [snowflake-run.md](snowflake-run.md), with the queries behind them in `sql/snowflake/10_proof_queries.sql`. The local DuckDB build keeps working with no account.
