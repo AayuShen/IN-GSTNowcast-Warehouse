@@ -109,7 +109,7 @@ The load reads from `E:\Projects\IN-GSTNowcast` by default. Set `GST_PROJECT_DIR
 - [x] First load into Snowflake (21 Dec 2026, all checks pass, results match DuckDB)
 - [x] Snowflake-only features: spending cap, scheduled checks Task, clone and Time Travel (21 Dec 2026)
 - [x] Power BI report (reads the CSV exports by default; also run against Snowflake on 21 Dec 2026)
-- [x] Tableau Public dashboards, with a state map and a forecast chart (built 21 Dec 2026 from the CSV exports; not published yet)
+- [x] Tableau Public dashboards, with a state map and a forecast chart (built 21 Dec 2026 from the CSV exports; published to Tableau Public on 22 Dec 2026)
 
 ## Folder map
 

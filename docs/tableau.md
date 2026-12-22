@@ -79,4 +79,4 @@ When you can explain each step, you can honestly say you've built Tableau charts
 
 ## Publishing
 
-Tableau Public saves only to the public Tableau Public website. Anyone can see what you publish there, and it needs a free Tableau Public account. The data here is public GST data, so it's safe to publish. To publish it: open the `.twbx` file, choose **File > Save to Tableau Public**, and sign in. Then put the link in this README and on your portfolio.
+Tableau Public saves only to the public Tableau Public website. Anyone can see what you publish there, and it needs a free Tableau Public account. The data here is public GST data, so it's safe to publish. To publish it: open the `.twbx` file, choose **File > Save to Tableau Public**, and sign in. This workbook was published on 22 Dec 2026 as "GST-Warehouse". The link is not in this repo on purpose: a Tableau Public address includes the account's sign-up username, which can't be changed. Share it from a portfolio or resume instead.
